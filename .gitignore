@@ -22,7 +22,7 @@ yarn-debug.log*
 yarn-error.log*
 
 # Dependency directories
-node_modules/
+node_modules/=
 
 # ApexPMD cache
 .pmdCache
@@ -46,3 +46,11 @@ $RECYCLE.BIN/
 **/__pycache__/
 **/.venv/
 **/venv/
+# Cleanup / backup (not part of Smart Shop)
+backup-phase2/
+backup-trigger-files/
+org-retrieve-check/
+temp-delete-*/
+*.cleanup-backup
+*.status-test-backup
+*.bak
