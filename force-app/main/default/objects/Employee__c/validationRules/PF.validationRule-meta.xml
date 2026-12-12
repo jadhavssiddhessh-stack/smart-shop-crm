@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>PF</fullName>
+    <active>true</active>
+    <errorConditionFormula>PF__c   &lt; 2000</errorConditionFormula>
+    <errorMessage>Employee Cut PF</errorMessage>
+</ValidationRule>

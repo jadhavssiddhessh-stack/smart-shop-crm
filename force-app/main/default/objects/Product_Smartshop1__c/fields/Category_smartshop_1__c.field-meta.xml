@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Category_smartshop_1__c</fullName>
+    <deleteConstraint>Restrict</deleteConstraint>
+    <label>Category smartshop 1</label>
+    <referenceTo>Category_Smartshop_1__c</referenceTo>
+    <relationshipLabel>products smartshop 1</relationshipLabel>
+    <relationshipName>products_smartshop_1</relationshipName>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

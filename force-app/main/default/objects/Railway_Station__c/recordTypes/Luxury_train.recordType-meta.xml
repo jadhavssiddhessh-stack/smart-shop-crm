@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Luxury_train</fullName>
+    <active>true</active>
+    <label>Luxury train</label>
+    <picklistValues>
+        <picklist>platefrom__c</picklist>
+        <values>
+            <fullName>Katraj</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pimpri Chinchwad</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Swarget</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Wagholi</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Wakdewadi</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+</RecordType>

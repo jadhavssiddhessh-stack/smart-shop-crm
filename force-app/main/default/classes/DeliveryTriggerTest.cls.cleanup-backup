@@ -1,0 +1,11 @@
+
+@IsTest
+private class DeliveryTriggerTest {
+
+    @IsTest
+    static void testDeliveryMarkedDelivered() {
+
+        // Test data will be added in the next step
+        System.assertEquals(true, true);
+    }
+}

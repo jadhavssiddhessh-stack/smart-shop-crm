@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Engineering_student</fullName>
+    <active>true</active>
+    <label>Engineering student</label>
+    <picklistValues>
+        <picklist>Department__c</picklist>
+        <values>
+            <fullName>HR</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Project Manager</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Project Team</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Security</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Team Leader</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Team Manager</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Status__c</picklist>
+        <values>
+            <fullName>Student Status</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+</RecordType>

@@ -1,0 +1,117 @@
+<template>
+    <div class="catalog-container">
+
+        <div class="catalog-header">
+            <h1>Smart Shop</h1>
+            <p>Explore our products</p>
+        </div>
+
+        <div class="search-section">
+            <lightning-input
+                type="search"
+                label="Search Products"
+                placeholder="Search by product name..."
+                onchange={handleSearch}>
+            </lightning-input>
+        </div>
+
+        <div class="filter-section">
+            <lightning-combobox
+                label="Category"
+                value={selectedCategory}
+                options={categoryOptions}
+                onchange={handleCategoryChange}>
+            </lightning-combobox>
+        </div>
+
+        <div class="cart-summary">
+            <lightning-icon icon-name="utility:cart" size="small"></lightning-icon>
+            <span>Cart Items: {cartCount} | Total: ₹ {cartTotal}</span>
+        </div>
+
+        <div class="cart-details">
+            <h2>Your Cart</h2>
+
+            <template lwc:if={isCartEmpty}>
+                <p>Cart is empty</p>
+            </template>
+
+            <template lwc:else>
+                <template for:each={cartItems} for:item="item">
+                    <div key={item.id} class="cart-row">
+                        <span class="cart-name">{item.name}</span>
+                        <span>₹ {item.price} x {item.quantity} = ₹ {item.lineTotal}</span>
+
+                        <lightning-button-icon icon-name="utility:dash" data-id={item.id}
+                            alternative-text="Decrease" onclick={handleDecrease}>
+                        </lightning-button-icon>
+                        <lightning-button-icon icon-name="utility:add" data-id={item.id}
+                            alternative-text="Increase" onclick={handleIncrease}>
+                        </lightning-button-icon>
+                        <lightning-button-icon icon-name="utility:delete" data-id={item.id}
+                            alternative-text="Remove" onclick={handleRemove}>
+                        </lightning-button-icon>
+                    </div>
+                </template>
+            </template>
+
+            <!-- Customer + Place Order (cart rikama asla tari disel) -->
+            <div class="slds-m-top_medium">
+                <lightning-record-picker
+                    label="Customer"
+                    object-api-name="Customer_Smartshop_1__c"
+                    placeholder="Customer nivda..."
+                    onchange={handleCustomerChange}>
+                </lightning-record-picker>
+
+                <lightning-button
+                    class="slds-m-top_small"
+                    label="Place Order"
+                    variant="brand"
+                    disabled={isPlaceDisabled}
+                    onclick={handlePlaceOrder}>
+                </lightning-button>
+            </div>
+        </div>
+
+        <template lwc:if={isLoading}>
+            <lightning-spinner alternative-text="Loading" size="small"></lightning-spinner>
+        </template>
+        <template lwc:if={hasError}>
+            <p class="slds-text-color_error">{errorMessage}</p>
+        </template>
+
+        <div class="product-grid">
+            <template for:each={productsWithStock} for:item="product">
+                <div class="product-card" key={product.id}>
+
+                    <div class="product-image">
+                        <template lwc:if={product.hasImage}>
+                            <img src={product.image} alt={product.name} />
+                        </template>
+                        <template lwc:else>
+                            <lightning-icon icon-name="utility:product" size="large"></lightning-icon>
+                        </template>
+                    </div>
+
+                    <div class="product-info">
+                        <h2>{product.name}</h2>
+                        <p class="product-category">{product.category}</p>
+                        <p class="product-price">₹ {product.price}</p>
+                        <p class="product-stock">{product.stockLabel}</p>
+
+                        <lightning-button
+                            label="Add to Cart"
+                            variant="brand"
+                            data-id={product.id}
+                            onclick={handleAddToCart}
+                            disabled={product.isOutOfStock}>
+                        </lightning-button>
+                    </div>
+
+                </div>
+            </template>
+        </div>
+
+    </div>
+</template>
